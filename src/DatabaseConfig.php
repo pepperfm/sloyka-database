@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Sloyka\Database;
 
-/* Явная конфигурация одного подключения PostgreSQL, без DSN и env. */
+/*
+ * Явная конфигурация одного подключения PostgreSQL, без DSN и env.
+ */
 final readonly class DatabaseConfig
 {
     public function __construct(
@@ -46,7 +48,17 @@ final readonly class DatabaseConfig
         }
     }
 
-    /** @return array{driver: 'pdo_pgsql', host: string, port: int, dbname: string, user: string, password: string} */
+    /**
+     * @return array<string, string>
+     */
+    public function __debugInfo(): array
+    {
+        return ['driver' => $this->driver, 'configuration' => '[redacted]'];
+    }
+
+    /**
+     * @return array{driver: 'pdo_pgsql', host: string, port: int, dbname: string, user: string, password: string}
+     */
     public function parameters(): array
     {
         return [
@@ -57,11 +69,5 @@ final readonly class DatabaseConfig
             'user' => $this->user,
             'password' => $this->password,
         ];
-    }
-
-    /** @return array<string, string> */
-    public function __debugInfo(): array
-    {
-        return ['driver' => $this->driver, 'configuration' => '[redacted]'];
     }
 }

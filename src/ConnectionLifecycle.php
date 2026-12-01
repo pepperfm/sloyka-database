@@ -7,15 +7,28 @@ namespace Sloyka\Database;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 
-/* Владелец ресурса одного application graph. Не управляет commit бизнес-операций. */
+/*
+ * Владелец ресурса одного application graph. Не управляет commit бизнес-операций.
+ */
 final class ConnectionLifecycle
 {
     private ?Connection $connection = null;
+
     private bool $closed = false;
 
-    /** @param \Closure(): DatabaseConfig $config */
+    /**
+     * @param \Closure(): DatabaseConfig $config
+     */
     public function __construct(private readonly \Closure $config)
     {
+    }
+
+    /**
+     * @return array<string, bool>
+     */
+    public function __debugInfo(): array
+    {
+        return ['resolved' => $this->connection !== null, 'closed' => $this->closed];
     }
 
     public function connection(): Connection
@@ -47,11 +60,5 @@ final class ConnectionLifecycle
         } finally {
             $connection->close();
         }
-    }
-
-    /** @return array<string, bool> */
-    public function __debugInfo(): array
-    {
-        return ['resolved' => $this->connection !== null, 'closed' => $this->closed];
     }
 }
