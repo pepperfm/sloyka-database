@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Database;
+namespace Sloyka\Database\Connection;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;

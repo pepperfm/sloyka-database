@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sloyka\Database;
+namespace Sloyka\Database\Connection;
 
 /*
  * Явная конфигурация одного подключения PostgreSQL, без DSN и env.
